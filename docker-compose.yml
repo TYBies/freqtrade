@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # Freqtrade bot with multi-agent strategy
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    container_name: freqtrade-multiagent
+    restart: unless-stopped
+    volumes:
+      - ./freqtrade/user_data:/freqtrade/user_data
+      - ./freqtrade/agents:/freqtrade/agents
+      - ./freqtrade/run_daily_llm_analysis.py:/freqtrade/run_daily_llm_analysis.py
+      - ./freqtrade/llm_market_agent.py:/freqtrade/llm_market_agent.py
+      - ./freqtrade/llm_config.json:/freqtrade/llm_config.json
+    ports:
+      - "8080:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.sqlite
+      --config /freqtrade/user_data/config.json
+      --strategy MultiAgentStrategy
+    network_mode: host
+    environment:
+      - TZ=America/New_York
+
+  # QwQ analyzer - runs daily market analysis at midnight
+  qwq-analyzer:
+    image: python:3.11-slim
+    container_name: qwq-analyzer
+    restart: unless-stopped
+    volumes:
+      - ./freqtrade/user_data:/app/user_data
+      - ./freqtrade/run_daily_llm_analysis.py:/app/run_daily_llm_analysis.py
+      - ./freqtrade/llm_market_agent.py:/app/llm_market_agent.py
+      - ./freqtrade/llm_config.json:/app/llm_config.json
+    network_mode: host
+    working_dir: /app
+    entrypoint: /bin/sh
+    command: >
+      -c "
+      apt-get update > /dev/null 2>&1 &&
+      apt-get install -y cron > /dev/null 2>&1 &&
+      pip install requests > /dev/null 2>&1 &&
+      echo '[QwQ] Running initial analysis at' \$(date) &&
+      python run_daily_llm_analysis.py &&
+      echo '[QwQ] Initial analysis complete. Setting up daily cron at midnight...' &&
+      echo '0 0 * * * cd /app && /usr/local/bin/python run_daily_llm_analysis.py >> /var/log/qwq.log 2>&1' > /etc/cron.d/qwq-analyzer &&
+      chmod 0644 /etc/cron.d/qwq-analyzer &&
+      crontab /etc/cron.d/qwq-analyzer &&
+      touch /var/log/qwq.log &&
+      echo '[QwQ] Cron job scheduled for 00:00 daily (America/New_York timezone)' &&
+      cron &&
+      tail -f /var/log/qwq.log
+      "
+    environment:
+      - TZ=America/New_York

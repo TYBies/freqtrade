@@ -1,0 +1,4 @@
+2025-12-19 16:25:14,153 - freqtrade - INFO - freqtrade 2025.12-dev-e9847d954
+2025-12-19 16:25:14,302 - numexpr.utils - INFO - NumExpr defaulting to 12 threads.
+2025-12-19 16:25:14,728 - freqtrade.configuration.load_config - INFO - Using config: user_data/config.json ...
+2025-12-19 16:25:14,728 - freqtrade - ERROR - Config file "user_data/config.json" not found! Please create a config file or check whether it exists.

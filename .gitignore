@@ -37,9 +37,17 @@ freqtrade/user_data/plot/
 freqtrade/user_data/notebooks/
 freqtrade/user_data/freqaimodels/
 
+# Also ignore at root level
+user_data/freqaimodels/
+user_data/notebooks/
+**/freqaimodels/
+**/notebooks/
+
 # Trade logs
 trade_*.log
 
 # Backup files
 *.bak
 *.backup
+freqtrade/user_data/freqaimodels/
+freqtrade/user_data/notebooks/

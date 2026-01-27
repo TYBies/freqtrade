@@ -1,0 +1,45 @@
+# Bot restart logs
+bot-restarts.log
+
+# SQLite database files
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+
+# Freqtrade - ignore everything except our custom code
+freqtrade/*
+!freqtrade/agents/
+!freqtrade/llm_market_agent.py
+!freqtrade/llm_config.json
+!freqtrade/run_daily_llm_analysis.py
+!freqtrade/user_data/
+
+# But within user_data, only track our strategy
+freqtrade/user_data/*
+!freqtrade/user_data/strategies/
+freqtrade/user_data/strategies/*
+!freqtrade/user_data/strategies/MultiAgentStrategy.py
+
+# Freqtrade generated files
+freqtrade/user_data/backtest_results/
+freqtrade/user_data/data/
+freqtrade/user_data/hyperopt_results/
+freqtrade/user_data/logs/
+freqtrade/user_data/plot/
+freqtrade/user_data/notebooks/
+freqtrade/user_data/freqaimodels/
+
+# Trade logs
+trade_*.log
+
+# Backup files
+*.bak
+*.backup

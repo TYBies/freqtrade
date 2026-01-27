@@ -1,0 +1,52 @@
+{
+  "llm_backend": "lmstudio",
+  "model_name": "qwq-32b-preview",
+
+  "available_backends": {
+    "ollama": {
+      "models": [
+        "qwen2.5:7b",
+        "qwen2.5:32b",
+        "qwq:32b",
+        "llama3.2:latest",
+        "deepseek-r1:7b"
+      ],
+      "recommended": "qwq:32b"
+    },
+    "lmstudio": {
+      "models": [
+        "qwen2.5-32b",
+        "qwq-32b-preview",
+        "llama-3.2-8b"
+      ],
+      "recommended": "qwq-32b-preview"
+    },
+    "openai": {
+      "models": [
+        "gpt-4o",
+        "gpt-4o-mini",
+        "o1-preview"
+      ],
+      "recommended": "gpt-4o-mini"
+    },
+    "claude": {
+      "models": [
+        "claude-3-5-sonnet-20241022",
+        "claude-3-5-haiku-20241022"
+      ],
+      "recommended": "claude-3-5-sonnet-20241022"
+    }
+  },
+
+  "analysis_schedule": {
+    "enabled": true,
+    "frequency": "daily",
+    "time": "00:00"
+  },
+
+  "agent_settings": {
+    "confidence_threshold": 0.7,
+    "use_agent_signals": true,
+    "fallback_on_error": true
+  }
+}

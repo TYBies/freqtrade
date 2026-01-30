@@ -37,6 +37,10 @@ freqtrade/user_data/plot/
 freqtrade/user_data/notebooks/
 freqtrade/user_data/freqaimodels/
 
+# Explicitly ignore these with all contents
+freqtrade/user_data/freqaimodels/**
+freqtrade/user_data/notebooks/**
+
 # Also ignore at root level
 user_data/freqaimodels/
 user_data/notebooks/
